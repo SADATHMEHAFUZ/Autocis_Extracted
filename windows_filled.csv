@@ -1,0 +1,264 @@
+sn,Guideline,Command to Check,Expected Output
+1,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more password(s)' (Automated),net accounts,24
+2,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more day(s)' (Automated) ..............,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+3,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more minute(s)' (Automated) ......,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+4,2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to 'Disabled' (Automated) .........,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+5,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to,auditpol /get /category:*,Enabled
+6,2.3.4.1 (L2) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers"" -ErrorAction SilentlyContinue",Enabled
+7,2.3.7.1 (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DisableCAD"" -ErrorAction SilentlyContinue",Disabled
+8,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",10
+9,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign communications (always)' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+10,2.3.10.11 (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",None
+11,2.3.14.1 (L2) Ensure 'System cryptography: Force strong key protection for user keys stored,"reg query ""HKLM\SOFTWARE\Microsoft\Crypto"" /s  # inspect key protection settings",User is prompted when the key is first used
+12,2.3.17.1 (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in,"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""ConsentPromptBehaviorAdmin"" -ErrorAction SilentlyContinue",Enabled
+13,"Ensure that the latest version of this benchmark is downloaded, as it contains new and",ADMX/ADML,11
+14,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more,net accounts,24
+15,1.1.2 (L1) Ensure 'Maximum password age' is set to '365 or fewer,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365
+16,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+17,Enforce password history setting to ensure that users cannot reuse any of their last,net accounts,12
+18,1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14
+19,1.1.5 (L1) Ensure 'Password must meet complexity requirements',net accounts,Enabled
+20,1.1.6 (L1) Ensure 'Relax minimum password length limits' is set to,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled
+21,1.1.7 (L1) Ensure 'Store passwords using reversible encryption' is,net accounts,Disabled
+22,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+23,1.2.2 (L1) Ensure 'Account lockout threshold' is set to '5 or fewer,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5
+24,right only to the Administrators group or use the Restricted Groups feature to ensure,"Administrators || Remote Desktop Users || Administrators || Remote || Desktop Users || Administrators, Remote Desktop Users",
+25,assigned to specific administrative roles in your environment. You should ensure that,Print || Operators,
+26,2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+27,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings,auditpol /get /category:*,Enabled
+28,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",2
+29,enabled for protecting OS volumes. Please ensure that appropriate recovery password,"10 or fewer invalid logon attempts, || but not 0 || 0 || 1 || 3 || 4",Enabled
+30,removed to ensure that only the user with the smart card is accessing resources using,Lock Workstation,
+31,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+32,2.3.8.2 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+33,2.3.9.2 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+34,2.3.9.3 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+35,ensure they are effective.,Enabled,
+36,2.3.10.2 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
+37,2.3.10.3 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
+38,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Computer Browser,Disabled
+39,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\IIS Admin Service,Disabled
+40,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Infrared monitor service,Disabled
+41,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\LxssManager,Disabled
+42,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Microsoft FTP Service,Disabled
+43,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\OpenSSH SSH Server,Disabled
+44,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Simple TCP/IP Services,Disabled
+45,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\SNMP Service,Disabled
+46,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Special Administration Console Helper,Disabled
+47,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Web Management Service,Disabled
+48,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Windows Media Player Network Sharing Service,Disabled
+49,Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\World Wide Web Publishing Service,Disabled
+50,This section is intentionally blank and exists to ensure the structure of Windows,Globalization.admx/adml,
+51,This section is intentionally blank and exists to ensure the structure of Windows,Desktop.admx/adml,
+52,This section is intentionally blank and exists to ensure the structure of Windows,Bits.admx/adml,
+53,This section is intentionally blank and exists to ensure the structure of Windows,PeerToPeerCaching.admx/adml,
+54,This section is intentionally blank and exists to ensure the structure of Windows,nca.admx/adml,
+55,This section is intentionally blank and exists to ensure the structure of Windows,hotspotauth.admx/adml,
+56,This section is intentionally blank and exists to ensure the structure of Windows,LanmanServer.admx/adml,
+57,This section is intentionally blank and exists to ensure the structure of Windows,P2P- || pnrp.admx/adml,
+58,This section is intentionally blank and exists to ensure the structure of Windows,WindowsFirewall.admx/adml,
+59,This section is intentionally blank and exists to ensure the structure of Windows,NCSI.admx/adml,
+60,This section is intentionally blank and exists to ensure the structure of Windows,NetworkIsolation.admx/adml,
+61,This section is intentionally blank and exists to ensure the structure of Windows,OfflineFiles.admx/adml,
+62,This section is intentionally blank and exists to ensure the structure of Windows,QOS.admx/adml,
+63,This section is intentionally blank and exists to ensure the structure of Windows,Snmp.admx/adml,
+64,This section is intentionally blank and exists to ensure the structure of Windows,CipherSuiteOrder.admx/adml,
+65,"To establish the recommended configuration via GP, ensure the following UI path does",TLS_RSA_WITH_AES_256_CBC_SHA256 || TLS_RSA_WITH_AES_128_CBC_SHA256 || TLS_RSA_WITH_AES_256_CBC_SHA || TLS_RSA_WITH_AES_128_CBC_SHA || TLS_RSA_WITH_NULL_SHA256 || TLS_RSA_WITH_NULL_SHA || TLS_PSK_WITH_NULL_SHA384 || TLS_PSK_WITH_NULL_SHA25 || Computer Configuration\Policies\Administrative Templates\Network\SSL || Configuration Settings\SSL Cipher Suite Order || CipherSuiteOrder.admx/adml,256
+66,This section is intentionally blank and exists to ensure the structure of Windows,tcpip.admx/adml,
+67,This section is intentionally blank and exists to ensure the structure of Windows,wlansvc.admx/adml,
+68,This section is intentionally blank and exists to ensure the structure of Windows,wlansvc.admx/adml,
+69,This section is intentionally blank and exists to ensure the structure of Windows,srm- || fci.admx/adml,
+70,This section is intentionally blank and exists to ensure the structure of Windows,appv.admx/adml,
+71,may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1,
+72,may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1 || 3,
+73,The Enabled with UEFI lock option ensures that Virtualization Based Protection of,Enabled with UEFI lock,Enabled
+74,devices should be tested to ensure compatibility.,True (checked),Enabled
+75,"protect credentials. The ""Enabled with UEFI lock"" option ensures that Credential Guard",Enabled with UEFI lock,Enabled
+76,The Enabled with UEFI lock option ensures that Credential Guard cannot be,Enabled with UEFI lock,Enabled
+77,may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1,
+78,store intended return address targets to ensure that program control flow is not,Enabled: Enabled in enforcement mode,
+79,This section is intentionally blank and exists to ensure the structure of Windows,TPM.admx/adml,
+80,This section is intentionally blank and exists to ensure the structure of Windows,DiskNVCache.admx/adml,
+81,This section is intentionally blank and exists to ensure the structure of Windows,DiskQuota.admx/adml,
+82,This section is intentionally blank and exists to ensure the structure of Windows,Display.admx/adml,
+83,This section is intentionally blank and exists to ensure the structure of Windows,DCOM.admx/adml,
+84,This section is intentionally blank and exists to ensure the structure of Windows,DeviceInstallation.admx/adml,
+85,This section is intentionally blank and exists to ensure the structure of Windows,EnhancedStorage.admx/adml,
+86,This section is intentionally blank and exists to ensure the structure of Windows,srm- || fci.admx/adml,
+87,This section is intentionally blank and exists to ensure the structure of Windows,FileServerVSSProvider.admx/adml,
+88,This section is intentionally blank and exists to ensure the structure of Windows,FileSys.admx/adml,
+89,This section is intentionally blank and exists to ensure the structure of Windows,FolderRedirection.admx/adml,
+90,This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicyPreferences.admx/adml,
+91,This section is intentionally blank and exists to ensure the structure of Windows,iSCSI.admx/adml,
+92,This section is intentionally blank and exists to ensure the structure of Windows,KDC.admx/adml,
+93,using the Windows LAPS managed account may still be active. The only way to ensure,Enabled: Reset the password and || logoff the managed account,
+94,value was also created if the setting Ensure 'LSA Protection' is set to 'Enabled' was also,HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RunAsPPL,Enabled
+95,This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicy.admx/adml,
+96,This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,
+97,This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,
+98,This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,
+99,This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,
+100,This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,
+101,This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,
+102,This section is intentionally blank and exists to ensure the structure of Windows,ReAgent.admx/adml,
+103,This section is intentionally blank and exists to ensure the structure of Windows,RemovableStorage.admx/adml,
+104,This section is intentionally blank and exists to ensure the structure of Windows,Scripts.admx/adml,
+105,This section is intentionally blank and exists to ensure the structure of Windows,ServerManager.admx/adml,
+106,This section is intentionally blank and exists to ensure the structure of Windows,ServiceControlManager.admx/adml,
+107,This section is intentionally blank and exists to ensure the structure of Windows,WinInit.admx/adml,
+108,This section is intentionally blank and exists to ensure the structure of Windows,Winsrv.admx/adml,
+109,This section is intentionally blank and exists to ensure the structure of Windows,StorageHealth.admx/adml,
+110,This section is intentionally blank and exists to ensure the structure of Windows,StorageSense.admx/adml,
+111,This section is intentionally blank and exists to ensure the structure of Windows,SystemRestore.admx/adml,
+112,This section is intentionally blank and exists to ensure the structure of Windows,pca.admx/adml,
+113,This section is intentionally blank and exists to ensure the structure of Windows,FileRecovery.admx/adml,
+114,This section is intentionally blank and exists to ensure the structure of Windows,DiskDiagnostic.admx/adml,
+115,This section is intentionally blank and exists to ensure the structure of Windows,fthsvc.admx/adml,
+116,This section is intentionally blank and exists to ensure the structure of Windows,Msi- || FileRecovery.admx/adml,
+117,This section is intentionally blank and exists to ensure the structure of Windows,sdiagschd.admx/adml,
+118,This section is intentionally blank and exists to ensure the structure of Windows,sdiageng.admx/adml,
+119,This section is intentionally blank and exists to ensure the structure of Windows,PerformanceDiagnostics.admx/adml,
+120,This section is intentionally blank and exists to ensure the structure of Windows,LeakDiagnostic.admx/adml,
+121,This section is intentionally blank and exists to ensure the structure of Windows,TPM.admx/adml,
+122,This section is intentionally blank and exists to ensure the structure of Windows,WindowsFileProtection.admx/adml,
+123,This section is intentionally blank and exists to ensure the structure of Windows,ActiveXInstallService.admx/adml,
+124,This section is intentionally blank and exists to ensure the structure of Windows,WindowsAnytimeUpgrade.admx/adml,
+125,This section is intentionally blank and exists to ensure the structure of Windows,AppCompat.admx/adml,
+126,This section is intentionally blank and exists to ensure the structure of Windows,Taskbar.admx/adml,
+127,This section is intentionally blank and exists to ensure the structure of Windows,Sidebar.admx/adml,
+128,This section is intentionally blank and exists to ensure the structure of Windows,DWM.admx/adml,
+129,This section is intentionally blank and exists to ensure the structure of Windows,DeviceCompat.admx/adml,
+130,This section is intentionally blank and exists to ensure the structure of Windows,WorkplaceJoin.admx/adml,
+131,This section is intentionally blank and exists to ensure the structure of Windows,DigitalLocker.admx/adml,
+132,This section is intentionally blank and exists to ensure the structure of Windows,EdgeUI.admx/adml,
+133,This section is intentionally blank and exists to ensure the structure of Windows,EventForwarding.admx/adml,
+134,This section is intentionally blank and exists to ensure the structure of Windows,EventLogging.admx/adml,
+135,This section is intentionally blank and exists to ensure the structure of Windows,EventViewer.admx/adml,
+136,This section is intentionally blank and exists to ensure the structure of Windows,PreviousVersions.admx/adml,
+137,This section is intentionally blank and exists to ensure the structure of Windows,FileHistory.admx/adml,
+138,This section is intentionally blank and exists to ensure the structure of Windows,FindMy.admx/adml,
+139,This section is intentionally blank and exists to ensure the structure of Windows,Handwriting.admx/adml,
+140,This section is intentionally blank and exists to ensure the structure of Windows,Sharing.admx/adml,
+141,This section is intentionally blank and exists to ensure the structure of Windows,Sensors.admx/adml,
+142,This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,
+143,This section is intentionally blank and exists to ensure the structure of Windows,IIS.admx/adml,
+144,This section is intentionally blank and exists to ensure the structure of Windows,msched.admx/adml,
+145,This section is intentionally blank and exists to ensure the structure of Windows,WinMaps.admx/adml,
+146,This section is intentionally blank and exists to ensure the structure of Windows,MDM.admx/adml,
+147,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+148,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+149,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+150,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+151,ensure user and system performance impact is within acceptable limits.,REG_DWORD || 1,
+152,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+153,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+154,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+155,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,
+156,This section is intentionally blank and exists to ensure the structure of Windows,ExploitGuard.admx/adml,
+157,This section is intentionally blank and exists to ensure the structure of Windows,MicrosoftEdge.admx/adml,
+158,This section is intentionally blank and exists to ensure the structure of Windows,DeviceCredential.admx/adml,
+159,This section is intentionally blank and exists to ensure the structure of Windows,UserExperienceVirtualization.admx/adml,
+160,This section is intentionally blank and exists to ensure the structure of Windows,Conf.admx/adml,
+161,This section is intentionally blank and exists to ensure the structure of Windows,HelpAndSupport.admx/adml,
+162,This section is intentionally blank and exists to ensure the structure of Windows,OOBE.admx/adml,
+163,This section is intentionally blank and exists to ensure the structure of Windows,ExternalBoot.admx/adml,
+164,This section is intentionally blank and exists to ensure the structure of Windows,MobilePCPresentationSettings.admx/adml,
+165,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+166,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+167,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer- || Server.admx/adml,
+168,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+169,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+170,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+171,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+172,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+173,This section is intentionally blank and exists to ensure the structure of Windows,SearchOCR.admx/adml,
+174,This section is intentionally blank and exists to ensure the structure of Windows,SecurityCenter.admx/adml,
+175,This section is intentionally blank and exists to ensure the structure of Windows,WinInit.admx/adml,
+176,This section is intentionally blank and exists to ensure the structure of Windows,SmartCard.admx/adml,
+177,This section is intentionally blank and exists to ensure the structure of Windows,SoundRec.admx/adml,
+178,This section is intentionally blank and exists to ensure the structure of Windows,Speech.admx/adml,
+179,This section is intentionally blank and exists to ensure the structure of Windows,SettingSync.admx/adml,
+180,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+181,This section is intentionally blank and exists to ensure the structure of Windows,TaskScheduler.admx/adml,
+182,This section is intentionally blank and exists to ensure the structure of Windows,TenantRestrictions.admx/adml,
+183,This section is intentionally blank and exists to ensure the structure of Windows,TextInput.admx/adml,
+184,This section is intentionally blank and exists to ensure the structure of Windows,WinCal.admx/adml,
+185,This section is intentionally blank and exists to ensure the structure of Windows,WindowsColorSystem.admx/adml,
+186,This section is intentionally blank and exists to ensure the structure of Windows,CEIPEnable.admx/adml,
+187,This section is intentionally blank and exists to ensure the structure of Windows,ErrorReporting.admx/adml,
+188,This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,
+189,This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaDRM.admx/adml,
+190,This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaPlayer.admx/adml,
+191,This section is intentionally blank and exists to ensure the structure of Windows,WindowsMessenger.admx/adml,
+192,This section is intentionally blank and exists to ensure the structure of Windows,MobilePCMobilityCenter.admx/adml,
+193,This section is intentionally blank and exists to ensure the structure of Windows,RacWmiProv.admx/adml,
+194,This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefenderSecurityCenter.admx/adml,
+195,Updates setting can help you ensure that the computers in your environment will always,4 - Auto download and schedule the install,
+196,This section is intentionally blank and exists to ensure the structure of Windows,WindowsUpdate.admx/adml,
+197,ensure key issues are fixed before a major release.,Disabled,10
+198,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+199,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+200,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+201,This section is intentionally blank and exists to ensure the structure of Windows,SharedFolders.admx/adml,
+202,This section is intentionally blank and exists to ensure the structure of Windows,CtrlAltDel.admx/adml,
+203,This section is intentionally blank and exists to ensure the structure of Windows,Display.admx/adml,
+204,This section is intentionally blank and exists to ensure the structure of Windows,DeviceInstallation.admx/adml,
+205,This section is intentionally blank and exists to ensure the structure of Windows,FolderRedirection.admx/adml,
+206,This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicy.admx/adml,
+207,This section is intentionally blank and exists to ensure the structure of Windows,WindowsAnytimeUpgrade.admx/adml,
+208,This section is intentionally blank and exists to ensure the structure of Windows,AppXRuntime.admx/adml,
+209,This section is intentionally blank and exists to ensure the structure of Windows,AppCompat.admx/adml,
+210,This section is intentionally blank and exists to ensure the structure of Windows,AutoPlay.admx/adml,
+211,This section is intentionally blank and exists to ensure the structure of Windows,Programs.admx/adml,
+212,Enabling this setting will help ensure your data is not shared with any third party. The,Spotlight collection,
+213,This section is intentionally blank and exists to ensure the structure of Windows,CredUI.admx/adml,
+214,This section is intentionally blank and exists to ensure the structure of Windows,DataCollection.admx/adml,
+215,This section is intentionally blank and exists to ensure the structure of Windows,Sidebar.admx/adml,
+216,This section is intentionally blank and exists to ensure the structure of Windows,DWM.admx/adml,
+217,This section is intentionally blank and exists to ensure the structure of Windows,DigitalLocker.admx/adml,
+218,This section is intentionally blank and exists to ensure the structure of Windows,EdgeUI.admx/adml,
+219,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+220,This section is intentionally blank and exists to ensure the structure of Windows,FileRevocation.admx/adml,
+221,This section is intentionally blank and exists to ensure the structure of Windows,EAIME.admx/adml,
+222,This section is intentionally blank and exists to ensure the structure of Windows,WordWheel.admx/adml,
+223,This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,
+224,This section is intentionally blank and exists to ensure the structure of Windows,Sensors.admx/adml,
+225,This section is intentionally blank and exists to ensure the structure of Windows,MicrosoftEdge.admx/adml,
+226,This section is intentionally blank and exists to ensure the structure of Windows,MMC.admx/adml,
+227,This section is intentionally blank and exists to ensure the structure of Windows,UserExperienceVirtualization.admx/adml,
+228,This section is intentionally blank and exists to ensure the structure of Windows,Multitasking.admx/adml,
+229,This section is intentionally blank and exists to ensure the structure of Windows,Conf.admx/adml,
+230,This section is intentionally blank and exists to ensure the structure of Windows,OOBE.admx/adml,
+231,This section is intentionally blank and exists to ensure the structure of Windows,MobilePCPresentationSettings.admx/adml,
+232,This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,
+233,This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,
+234,This section is intentionally blank and exists to ensure the structure of Windows,Search.admx/adml,
+235,This section is intentionally blank and exists to ensure the structure of Windows,Programs.admx/adml,
+236,This section is intentionally blank and exists to ensure the structure of Windows,SoundRec.admx/adml,
+237,This section is intentionally blank and exists to ensure the structure of Windows,WinStoreUI.admx/adml || WindowsStore.admx/adml,
+238,This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,
+239,This section is intentionally blank and exists to ensure the structure of Windows,TaskScheduler.admx/adml,
+240,This section is intentionally blank and exists to ensure the structure of Windows,WindowsCopilot.admx/adml,
+241,This section is intentionally blank and exists to ensure the structure of Windows,WinCal.admx/adml,
+242,This section is intentionally blank and exists to ensure the structure of Windows,WindowsColorSystem.admx/adml,
+243,This section is intentionally blank and exists to ensure the structure of Windows,SmartScreen.admx/adml,
+244,This section is intentionally blank and exists to ensure the structure of Windows,ErrorReporting.admx/adml,
+245,This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,
+246,This section is intentionally blank and exists to ensure the structure of Windows,WinLogon.admx/adml,
+247,This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaPlayer.admx/adml,
+248,(L1) Ensure 'Enforce password history' is set to '24 or,net accounts,24
+249,(L1) Ensure 'Maximum password age' is set to '365 or,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365
+250,(L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+251,(L1) Ensure 'Minimum password length' is set to '14 or,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14
+252,(L1) Ensure 'Password must meet complexity,net accounts,Enabled
+253,(L1) Ensure 'Relax minimum password length limits' is,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled
+254,(L1) Ensure 'Account lockout duration' is set to '15 or,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+255,(L1) Ensure 'Account lockout threshold' is set to '5 or,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5
+256,(L1) Ensure 'Accounts: Guest account status' is set to,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+257,(L1) Ensure 'Audit: Force audit policy subcategory,auditpol /get /category:*,Enabled
+258,(L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+259,(L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+260,(L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+261,(L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled
+262,(L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
+263,(L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled

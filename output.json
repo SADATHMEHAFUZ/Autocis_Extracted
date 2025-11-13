@@ -1,0 +1,756 @@
+[
+  {
+    "sn": 1,
+    "Guideline": "1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more password(s)' (Automated)",
+    "Command": "net accounts",
+    "Expected": "24",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Numeric expected 24 not found in parsed dict"
+  },
+  {
+    "sn": 2,
+    "Guideline": "1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more day(s)' (Automated) ..............",
+    "Command": "(net accounts | Select-String \"Minimum password age\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "1",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 1 not found in parsed dict"
+  },
+  {
+    "sn": 3,
+    "Guideline": "1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more minute(s)' (Automated) ......",
+    "Command": "(net accounts | Select-String \"Lockout duration\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "15",
+    "ActualOutput": "30",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 15 not found in parsed dict"
+  },
+  {
+    "sn": 4,
+    "Guideline": "2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to 'Disabled' (Automated) .........",
+    "Command": "Get-LocalUser -Name \"Guest\" | Select-Object -ExpandProperty Enabled  # returns True/False",
+    "Expected": "Disabled",
+    "ActualOutput": "False",
+    "Parsed": "False",
+    "Status": "Pass",
+    "Note": "Boolean match (Disabled)"
+  },
+  {
+    "sn": 5,
+    "Guideline": "2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to",
+    "Command": "auditpol /get /category:*",
+    "Expected": "Enabled",
+    "ActualOutput": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Parsed": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 6,
+    "Guideline": "2.3.4.1 (L2) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled'",
+    "Command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers\" -ErrorAction SilentlyContinue",
+    "Expected": "Enabled",
+    "ActualOutput": "",
+    "Parsed": null,
+    "Status": "Error",
+    "Note": ""
+  },
+  {
+    "sn": 7,
+    "Guideline": "2.3.7.1 (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled'",
+    "Command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name \"DisableCAD\" -ErrorAction SilentlyContinue",
+    "Expected": "Disabled",
+    "ActualOutput": "",
+    "Parsed": null,
+    "Status": "Error",
+    "Note": ""
+  },
+  {
+    "sn": 8,
+    "Guideline": "2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled'",
+    "Command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name \"DontDisplayLastUserName\" -ErrorAction SilentlyContinue",
+    "Expected": "10",
+    "ActualOutput": "dontdisplaylastusername : 0\nPSPath                  : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\nPSParentPath            : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\nPSChildName             : System\nPSDrive                 : HKLM\nPSProvider              : Microsoft.PowerShell.Core\\Registry",
+    "Parsed": "0",
+    "Status": "Fail",
+    "Note": "Expected numeric 10 not found (raw output checked)"
+  },
+  {
+    "sn": 9,
+    "Guideline": "2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign communications (always)' is set to",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 10,
+    "Guideline": "2.3.10.11 (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\" /v restrictanonymous  # check value (0/1/2)",
+    "Expected": "None",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa\n    restrictanonymous    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Expected text not present in output"
+  },
+  {
+    "sn": 11,
+    "Guideline": "2.3.14.1 (L2) Ensure 'System cryptography: Force strong key protection for user keys stored",
+    "Command": "reg query \"HKLM\\SOFTWARE\\Microsoft\\Crypto\" /s  # inspect key protection settings",
+    "Expected": "User is prompted when the key is first used",
+    "ActualOutput": "ERROR: The system was unable to find the specified registry key or value.",
+    "Parsed": null,
+    "Status": "Error",
+    "Note": "ERROR: The system was unable to find the specified registry key or value."
+  },
+  {
+    "sn": 12,
+    "Guideline": "2.3.17.1 (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in",
+    "Command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name \"ConsentPromptBehaviorAdmin\" -ErrorAction SilentlyContinue",
+    "Expected": "Enabled",
+    "ActualOutput": "ConsentPromptBehaviorAdmin : 5\nPSPath                     : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\nPSParentPath               : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\nPSChildName                : System\nPSDrive                    : HKLM\nPSProvider                 : Microsoft.PowerShell.Core\\Registry",
+    "Parsed": "5",
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 13,
+    "Guideline": "1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more",
+    "Command": "net accounts",
+    "Expected": "24",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Numeric expected 24 not found in parsed dict"
+  },
+  {
+    "sn": 14,
+    "Guideline": "1.1.2 (L1) Ensure 'Maximum password age' is set to '365 or fewer",
+    "Command": "(net accounts | Select-String \"Maximum password age\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "365",
+    "ActualOutput": "42",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 365 not found in parsed dict"
+  },
+  {
+    "sn": 15,
+    "Guideline": "1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more",
+    "Command": "(net accounts | Select-String \"Minimum password age\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "1",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 1 not found in parsed dict"
+  },
+  {
+    "sn": 16,
+    "Guideline": "Enforce password history setting to ensure that users cannot reuse any of their last",
+    "Command": "net accounts",
+    "Expected": "12",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Numeric expected 12 not found in parsed dict"
+  },
+  {
+    "sn": 17,
+    "Guideline": "1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more",
+    "Command": "(net accounts | Select-String \"Minimum password length\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "14",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 14 not found in parsed dict"
+  },
+  {
+    "sn": 18,
+    "Guideline": "1.1.5 (L1) Ensure 'Password must meet complexity requirements'",
+    "Command": "net accounts",
+    "Expected": "Enabled",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 19,
+    "Guideline": "1.1.6 (L1) Ensure 'Relax minimum password length limits' is set to",
+    "Command": "(net accounts | Select-String \"Minimum password length\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "Enabled",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 20,
+    "Guideline": "1.1.7 (L1) Ensure 'Store passwords using reversible encryption' is",
+    "Command": "net accounts",
+    "Expected": "Disabled",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Pass",
+    "Note": "Boolean match (Disabled)"
+  },
+  {
+    "sn": 21,
+    "Guideline": "1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more",
+    "Command": "(net accounts | Select-String \"Lockout duration\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "15",
+    "ActualOutput": "30",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 15 not found in parsed dict"
+  },
+  {
+    "sn": 22,
+    "Guideline": "1.2.2 (L1) Ensure 'Account lockout threshold' is set to '5 or fewer",
+    "Command": "(net accounts | Select-String \"Lockout threshold\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "5",
+    "ActualOutput": "Cannot convert value \"Never\" to type \"System.Int32\". Error: \"Input string was not in a correct format.\"\nAt line:1 char:103\n+ ... eshold\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }\n+                                                                 ~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvalidCastFromStringToInteger",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 5 not found in parsed dict"
+  },
+  {
+    "sn": 23,
+    "Guideline": "right only to the Administrators group or use the Restricted Groups feature to ensure",
+    "Command": "Administrators",
+    "Expected": "",
+    "ActualOutput": "Administrators : The term 'Administrators' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a \npath was included, verify that the path is correct and try again.\nAt line:1 char:1\n+ Administrators\n+ ~~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Administrators:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "administrators": "The term 'Administrators' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Administrators:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Administrators : The term 'Administrators' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a \npath was included, verify tha"
+  },
+  {
+    "sn": 24,
+    "Guideline": "2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to",
+    "Command": "Get-LocalUser -Name \"Guest\" | Select-Object -ExpandProperty Enabled  # returns True/False",
+    "Expected": "Disabled",
+    "ActualOutput": "False",
+    "Parsed": "False",
+    "Status": "Pass",
+    "Note": "Boolean match (Disabled)"
+  },
+  {
+    "sn": 25,
+    "Guideline": "2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings",
+    "Command": "auditpol /get /category:*",
+    "Expected": "Enabled",
+    "ActualOutput": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Parsed": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 26,
+    "Guideline": "2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in'",
+    "Command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name \"DontDisplayLastUserName\" -ErrorAction SilentlyContinue",
+    "Expected": "2",
+    "ActualOutput": "dontdisplaylastusername : 0\nPSPath                  : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\nPSParentPath            : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\nPSChildName             : System\nPSDrive                 : HKLM\nPSProvider              : Microsoft.PowerShell.Core\\Registry",
+    "Parsed": "0",
+    "Status": "Fail",
+    "Note": "Expected numeric 2 not found (raw output checked)"
+  },
+  {
+    "sn": 27,
+    "Guideline": "removed to ensure that only the user with the smart card is accessing resources using",
+    "Command": "Lock Workstation",
+    "Expected": "",
+    "ActualOutput": "Lock : The term 'Lock' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, \nverify that the path is correct and try again.\nAt line:1 char:1\n+ Lock Workstation\n+ ~~~~\n    + CategoryInfo          : ObjectNotFound: (Lock:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "lock": "The term 'Lock' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included,",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Lock:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Lock : The term 'Lock' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, \nverify that the path is correc"
+  },
+  {
+    "sn": 28,
+    "Guideline": "2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 29,
+    "Guideline": "2.3.8.2 (L1) Ensure 'Microsoft network client: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 30,
+    "Guideline": "2.3.9.2 (L1) Ensure 'Microsoft network server: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 31,
+    "Guideline": "2.3.9.3 (L1) Ensure 'Microsoft network server: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 32,
+    "Guideline": "ensure they are effective.",
+    "Command": "Enabled",
+    "Expected": "",
+    "ActualOutput": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled\n+ ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": "The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Enabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is "
+  },
+  {
+    "sn": 33,
+    "Guideline": "2.3.10.2 (L1) Ensure 'Network access: Do not allow anonymous",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\" /v restrictanonymous  # check value (0/1/2)",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa\n    restrictanonymous    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 34,
+    "Guideline": "2.3.10.3 (L1) Ensure 'Network access: Do not allow anonymous",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\" /v restrictanonymous  # check value (0/1/2)",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa\n    restrictanonymous    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 35,
+    "Guideline": "Disabled or ensure the service is not installed.",
+    "Command": "Disabled",
+    "Expected": "Disabled",
+    "ActualOutput": "Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Disabled\n+ ~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Disabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "disabled": "The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Disabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path i"
+  },
+  {
+    "sn": 36,
+    "Guideline": "This section is intentionally blank and exists to ensure the structure of Windows",
+    "Command": "Globalization.admx/adml",
+    "Expected": "",
+    "ActualOutput": "Globalization.admx/adml : The term 'Globalization.admx/adml' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of \nthe name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:1\n+ Globalization.admx/adml\n+ ~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Globalization.admx/adml:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "globalization.admx/adml": "The term 'Globalization.admx/adml' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Globalization.admx/adml:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Globalization.admx/adml : The term 'Globalization.admx/adml' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of \nthe name, or if a path was in"
+  },
+  {
+    "sn": 37,
+    "Guideline": "To establish the recommended configuration via GP, ensure the following UI path does",
+    "Command": "TLS_RSA_WITH_AES_256_CBC_SHA256",
+    "Expected": "256",
+    "ActualOutput": "TLS_RSA_WITH_AES_256_CBC_SHA256 : The term 'TLS_RSA_WITH_AES_256_CBC_SHA256' is not recognized as the name of a cmdlet, function, script file, or operable program. Check \nthe spelling of the name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:1\n+ TLS_RSA_WITH_AES_256_CBC_SHA256\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (TLS_RSA_WITH_AES_256_CBC_SHA256:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "tls_rsa_with_aes_256_cbc_sha256": "The term 'TLS_RSA_WITH_AES_256_CBC_SHA256' is not recognized as the name of a cmdlet, function, script file, or operable program. Check",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (TLS_RSA_WITH_AES_256_CBC_SHA256:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "TLS_RSA_WITH_AES_256_CBC_SHA256 : The term 'TLS_RSA_WITH_AES_256_CBC_SHA256' is not recognized as the name of a cmdlet, function, script file, or operable program. Check \nthe spelling of the name, or "
+  },
+  {
+    "sn": 38,
+    "Guideline": "may crash. Ensure that this policy setting is only deployed to computers which are",
+    "Command": "REG_DWORD",
+    "Expected": "",
+    "ActualOutput": "REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ REG_DWORD\n+ ~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (REG_DWORD:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "reg_dword": "The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (REG_DWORD:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path"
+  },
+  {
+    "sn": 39,
+    "Guideline": "The Enabled with UEFI lock option ensures that Virtualization Based Protection of",
+    "Command": "Enabled with UEFI lock",
+    "Expected": "Enabled",
+    "ActualOutput": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled with UEFI lock\n+ ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": "The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Enabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is "
+  },
+  {
+    "sn": 40,
+    "Guideline": "devices should be tested to ensure compatibility.",
+    "Command": "True (checked)",
+    "Expected": "Enabled",
+    "ActualOutput": "checked : The term 'checked' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:7\n+ True (checked)\n+       ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (checked:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "checked": "The term 'checked' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:7",
+      "+ categoryinfo": "ObjectNotFound: (checked:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "checked : The term 'checked' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is "
+  },
+  {
+    "sn": 41,
+    "Guideline": "protect credentials. The \"Enabled with UEFI lock\" option ensures that Credential Guard",
+    "Command": "Enabled with UEFI lock",
+    "Expected": "Enabled",
+    "ActualOutput": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled with UEFI lock\n+ ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": "The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Enabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is "
+  },
+  {
+    "sn": 42,
+    "Guideline": "The Enabled with UEFI lock option ensures that Credential Guard cannot be",
+    "Command": "Enabled with UEFI lock",
+    "Expected": "Enabled",
+    "ActualOutput": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled with UEFI lock\n+ ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": "The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Enabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is "
+  },
+  {
+    "sn": 43,
+    "Guideline": "store intended return address targets to ensure that program control flow is not",
+    "Command": "Enabled: Enabled in enforcement mode",
+    "Expected": "",
+    "ActualOutput": "Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled: Enabled in enforcement mode\n+ ~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled::String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": ": The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ enabled": "Enabled in enforcement mode",
+      "+ categoryinfo": "ObjectNotFound: (Enabled::String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path i"
+  },
+  {
+    "sn": 44,
+    "Guideline": "using the Windows LAPS managed account may still be active. The only way to ensure",
+    "Command": "Enabled: Reset the password and",
+    "Expected": "",
+    "ActualOutput": "Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Enabled: Reset the password and\n+ ~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Enabled::String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "enabled": ": The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ enabled": "Reset the password and",
+      "+ categoryinfo": "ObjectNotFound: (Enabled::String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path i"
+  },
+  {
+    "sn": 45,
+    "Guideline": "value was also created if the setting Ensure 'LSA Protection' is set to 'Enabled' was also",
+    "Command": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa:RunAsPPL",
+    "Expected": "Enabled",
+    "ActualOutput": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa:RunAsPPL : The module 'HKLM' could not be loaded. For more information, run 'Import-Module HKLM'.\nAt line:1 char:1\n+ HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa:RunAsPPL\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (HKLM\\SYSTEM\\Cur...ol\\Lsa:RunAsPPL:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CouldNotAutoLoadModule",
+    "Parsed": {
+      "hklm\\system\\currentcontrolset\\control\\lsa": "RunAsPPL : The module 'HKLM' could not be loaded. For more information, run 'Import-Module HKLM'.",
+      "at line": "1 char:1",
+      "+ hklm\\system\\currentcontrolset\\control\\lsa": "RunAsPPL",
+      "+ categoryinfo": "ObjectNotFound: (HKLM\\SYSTEM\\Cur...ol\\Lsa:RunAsPPL:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CouldNotAutoLoadModule"
+    },
+    "Status": "Error",
+    "Note": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa:RunAsPPL : The module 'HKLM' could not be loaded. For more information, run 'Import-Module HKLM'.\nAt line:1 char:1\n+ HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa"
+  },
+  {
+    "sn": 46,
+    "Guideline": "ensure user and system performance impact is within acceptable limits.",
+    "Command": "REG_DWORD",
+    "Expected": "",
+    "ActualOutput": "REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ REG_DWORD\n+ ~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (REG_DWORD:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "reg_dword": "The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (REG_DWORD:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path"
+  },
+  {
+    "sn": 47,
+    "Guideline": "Updates setting can help you ensure that the computers in your environment will always",
+    "Command": "4 - Auto download and schedule the install",
+    "Expected": "",
+    "ActualOutput": "At line:1 char:4\n+ 4 - Auto download and schedule the install\n+    ~\nYou must provide a value expression following the '-' operator.\nAt line:1 char:5\n+ 4 - Auto download and schedule the install\n+     ~~~~\nUnexpected token 'Auto' in expression or statement.\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : ExpectedValueExpression",
+    "Parsed": {
+      "at line": "1 char:5",
+      "+ categoryinfo": "ParserError: (:) [], ParentContainsErrorRecordException",
+      "+ fullyqualifiederrorid": "ExpectedValueExpression"
+    },
+    "Status": "Error",
+    "Note": "At line:1 char:4\n+ 4 - Auto download and schedule the install\n+    ~\nYou must provide a value expression following the '-' operator.\nAt line:1 char:5\n+ 4 - Auto download and schedule the install\n+    "
+  },
+  {
+    "sn": 48,
+    "Guideline": "ensure key issues are fixed before a major release.",
+    "Command": "Disabled",
+    "Expected": "10",
+    "ActualOutput": "Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Disabled\n+ ~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Disabled:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "disabled": "The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Disabled:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path i"
+  },
+  {
+    "sn": 49,
+    "Guideline": "Enabling this setting will help ensure your data is not shared with any third party. The",
+    "Command": "Spotlight collection",
+    "Expected": "",
+    "ActualOutput": "Spotlight : The term 'Spotlight' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path is correct and try again.\nAt line:1 char:1\n+ Spotlight collection\n+ ~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Spotlight:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException",
+    "Parsed": {
+      "spotlight": "The term 'Spotlight' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was",
+      "at line": "1 char:1",
+      "+ categoryinfo": "ObjectNotFound: (Spotlight:String) [], CommandNotFoundException",
+      "+ fullyqualifiederrorid": "CommandNotFoundException"
+    },
+    "Status": "Error",
+    "Note": "Spotlight : The term 'Spotlight' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was \nincluded, verify that the path"
+  },
+  {
+    "sn": 50,
+    "Guideline": "(L1) Ensure 'Enforce password history' is set to '24 or",
+    "Command": "net accounts",
+    "Expected": "24",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Numeric expected 24 not found in parsed dict"
+  },
+  {
+    "sn": 51,
+    "Guideline": "(L1) Ensure 'Maximum password age' is set to '365 or",
+    "Command": "(net accounts | Select-String \"Maximum password age\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "365",
+    "ActualOutput": "42",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 365 not found in parsed dict"
+  },
+  {
+    "sn": 52,
+    "Guideline": "(L1) Ensure 'Minimum password age' is set to '1 or more",
+    "Command": "(net accounts | Select-String \"Minimum password age\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "1",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 1 not found in parsed dict"
+  },
+  {
+    "sn": 53,
+    "Guideline": "(L1) Ensure 'Minimum password length' is set to '14 or",
+    "Command": "(net accounts | Select-String \"Minimum password length\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "14",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 14 not found in parsed dict"
+  },
+  {
+    "sn": 54,
+    "Guideline": "(L1) Ensure 'Password must meet complexity",
+    "Command": "net accounts",
+    "Expected": "Enabled",
+    "ActualOutput": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        WORKSTATION\nThe command completed successfully.",
+    "Parsed": {
+      "Minimum password age": 0,
+      "Maximum password age": 42,
+      "Password history": 0,
+      "Lockout threshold": "Never",
+      "Lockout duration": 30
+    },
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 55,
+    "Guideline": "(L1) Ensure 'Relax minimum password length limits' is",
+    "Command": "(net accounts | Select-String \"Minimum password length\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "Enabled",
+    "ActualOutput": "0",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 56,
+    "Guideline": "(L1) Ensure 'Account lockout duration' is set to '15 or",
+    "Command": "(net accounts | Select-String \"Lockout duration\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "15",
+    "ActualOutput": "30",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 15 not found in parsed dict"
+  },
+  {
+    "sn": 57,
+    "Guideline": "(L1) Ensure 'Account lockout threshold' is set to '5 or",
+    "Command": "(net accounts | Select-String \"Lockout threshold\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }",
+    "Expected": "5",
+    "ActualOutput": "Cannot convert value \"Never\" to type \"System.Int32\". Error: \"Input string was not in a correct format.\"\nAt line:1 char:103\n+ ... eshold\").ToString().Split(\":\")[1].Trim() | ForEach-Object { [int]$_ }\n+                                                                 ~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvalidCastFromStringToInteger",
+    "Parsed": {},
+    "Status": "Fail",
+    "Note": "Numeric expected 5 not found in parsed dict"
+  },
+  {
+    "sn": 58,
+    "Guideline": "(L1) Ensure 'Accounts: Guest account status' is set to",
+    "Command": "Get-LocalUser -Name \"Guest\" | Select-Object -ExpandProperty Enabled  # returns True/False",
+    "Expected": "Disabled",
+    "ActualOutput": "False",
+    "Parsed": "False",
+    "Status": "Pass",
+    "Note": "Boolean match (Disabled)"
+  },
+  {
+    "sn": 59,
+    "Guideline": "(L1) Ensure 'Audit: Force audit policy subcategory",
+    "Command": "auditpol /get /category:*",
+    "Expected": "Enabled",
+    "ActualOutput": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Parsed": "System audit policy\n\nCategory/Subcategory                      Setting\nSystem\n  Security System Extension               No Auditing\n\n  System Integrity                        Success and Failure\n\n  IPsec Driver                            No Auditing\n\n  Other System Events                     Success and Failure\n\n  Security State Change                   Success\n\nLogon/Logoff\n  Logon                                   Success and Failure\n\n  Logoff                                  Success\n\n  Account Lockout                         Success\n\n  IPsec Main Mode                         No Auditing\n\n  IPsec Quick Mode                        No Auditing\n\n  IPsec Extended Mode                     No Auditing\n\n  Special Logon                           Success\n\n  Other Logon/Logoff Events               No Auditing\n\n  Network Policy Server                   Success and Failure\n\n  User / Device Claims                    No Auditing\n\n  Group Membership                        No Auditing\n\n  Access Rights                           No Auditing\n\nObject Access\n  File System                             No Auditing\n\n  Registry                                No Auditing\n\n  Kernel Object                           No Auditing\n\n  SAM                                     No Auditing\n\n  Certification Services                  No Auditing\n\n  Application Generated                   No Auditing\n\n  Handle Manipulation                     No Auditing\n\n  File Share                              No Auditing\n\n  Filtering Platform Packet Drop          No Auditing\n\n  Filtering Platform Connection           No Auditing\n\n  Other Object Access Events              No Auditing\n\n  Detailed File Share                     No Auditing\n\n  Removable Storage                       No Auditing\n\n  Central Policy Staging                  No Auditing\n\nPrivilege Use\n  Non Sensitive Privilege Use             No Auditing\n\n  Other Privilege Use Events              No Auditing\n\n  Sensitive Privilege Use                 No Auditing\n\nDetailed Tracking\n  Process Creation                        No Auditing\n\n  Process Termination                     No Auditing\n\n  DPAPI Activity                          No Auditing\n\n  RPC Events                              No Auditing\n\n  Plug and Play Events                    No Auditing\n\n  Token Right Adjusted Events             No Auditing\n\nPolicy Change\n  Audit Policy Change                     Success\n\n  Authentication Policy Change            Success\n\n  Authorization Policy Change             No Auditing\n\n  MPSSVC Rule-Level Policy Change         No Auditing\n\n  Filtering Platform Policy Change        No Auditing\n\n  Other Policy Change Events              No Auditing\n\nAccount Management\n  Computer Account Management             No Auditing\n\n  Security Group Management               Success\n\n  Distribution Group Management           No Auditing\n\n  Application Group Management            No Auditing\n\n  Other Account Management Events         No Auditing\n\n  User Account Management                 Success\n\nDS Access\n  Directory Service Access                No Auditing\n\n  Directory Service Changes               No Auditing\n\n  Directory Service Replication           No Auditing\n\n  Detailed Directory Service Replication  No Auditing\n\nAccount Logon\n  Kerberos Service Ticket Operations      No Auditing\n\n  Other Account Logon Events              No Auditing\n\n  Kerberos Authentication Service         No Auditing\n\n  Credential Validation                   No Auditing",
+    "Status": "Fail",
+    "Note": "Boolean expected not matched"
+  },
+  {
+    "sn": 60,
+    "Guideline": "(L1) Ensure 'Microsoft network client: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 61,
+    "Guideline": "(L1) Ensure 'Microsoft network server: Digitally sign",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\" /v RequireSecuritySignature",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\n    RequireSecuritySignature    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  },
+  {
+    "sn": 62,
+    "Guideline": "(L1) Ensure 'Network access: Do not allow anonymous",
+    "Command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\" /v restrictanonymous  # check value (0/1/2)",
+    "Expected": "Enabled",
+    "ActualOutput": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa\n    restrictanonymous    REG_DWORD    0x0",
+    "Parsed": 0,
+    "Status": "Fail",
+    "Note": "Boolean mismatch (got Disabled)"
+  }
+]

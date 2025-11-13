@@ -1,0 +1,6 @@
+{
+  "windows_keywords": ["Get-", "Set-", "net ", "reg ", "sc ", "\\\\", "icacls", "Get-Win"],
+  "linux_keywords": ["chmod", "chown", "systemctl", "semanage", "ufw", "getenforce", "/etc/", "auditctl"],
+  "inline_start_tokens": ["Get-", "Set-", "net", "reg", "sc", "chmod", "chown", "systemctl", "ufw", "getenforce", "/etc/"],
+  "min_command_length": 3
+}

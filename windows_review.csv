@@ -1,0 +1,212 @@
+Guideline,Command_raw,Expected_raw,reason
+"Ensure that the latest version of this benchmark is downloaded, as it contains new and",ADMX/ADML,11,non-guideline-like
+right only to the Administrators group or use the Restricted Groups feature to ensure,"Administrators || Remote Desktop Users || Administrators || Remote || Desktop Users || Administrators, Remote Desktop Users",,missing_expected
+assigned to specific administrative roles in your environment. You should ensure that,Print || Operators,,non-guideline-like
+enabled for protecting OS volumes. Please ensure that appropriate recovery password,"10 or fewer invalid logon attempts, || but not 0 || 0 || 1 || 3 || 4",Enabled,non-guideline-like
+removed to ensure that only the user with the smart card is accessing resources using,Lock Workstation,,missing_expected
+ensure they are effective.,Enabled,,missing_expected
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\IIS Admin Service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Infrared monitor service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\LxssManager,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Microsoft FTP Service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\OpenSSH SSH Server,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Simple TCP/IP Services,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\SNMP Service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Special Administration Console Helper,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Web Management Service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\Windows Media Player Network Sharing Service,Disabled,duplicate
+Disabled or ensure the service is not installed.,Disabled || Computer Configuration\Policies\Windows Settings\Security Settings\System || Services\World Wide Web Publishing Service,Disabled,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Globalization.admx/adml,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,Desktop.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Bits.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,PeerToPeerCaching.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,nca.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,hotspotauth.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,LanmanServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,P2P- || pnrp.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsFirewall.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,NCSI.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,NetworkIsolation.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,OfflineFiles.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,QOS.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Snmp.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,CipherSuiteOrder.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,tcpip.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,wlansvc.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,wlansvc.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,srm- || fci.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,appv.admx/adml,,duplicate
+may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1,,missing_expected
+may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1 || 3,,duplicate
+may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD || 1,,duplicate
+store intended return address targets to ensure that program control flow is not,Enabled: Enabled in enforcement mode,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,TPM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DiskNVCache.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DiskQuota.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Display.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DCOM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DeviceInstallation.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EnhancedStorage.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,srm- || fci.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FileServerVSSProvider.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FileSys.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FolderRedirection.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicyPreferences.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,iSCSI.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,KDC.admx/adml,,duplicate
+using the Windows LAPS managed account may still be active. The only way to ensure,Enabled: Reset the password and || logoff the managed account,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicy.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Power.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ReAgent.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,RemovableStorage.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Scripts.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ServerManager.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ServiceControlManager.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinInit.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Winsrv.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,StorageHealth.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,StorageSense.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SystemRestore.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,pca.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FileRecovery.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DiskDiagnostic.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,fthsvc.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Msi- || FileRecovery.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,sdiagschd.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,sdiageng.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,PerformanceDiagnostics.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,LeakDiagnostic.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TPM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsFileProtection.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ActiveXInstallService.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsAnytimeUpgrade.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,AppCompat.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Taskbar.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Sidebar.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DWM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DeviceCompat.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WorkplaceJoin.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DigitalLocker.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EdgeUI.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EventForwarding.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EventLogging.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EventViewer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,PreviousVersions.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FileHistory.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FindMy.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Handwriting.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Sharing.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Sensors.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,IIS.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,msched.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinMaps.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MDM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+ensure user and system performance impact is within acceptable limits.,REG_DWORD || 1,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefender.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ExploitGuard.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MicrosoftEdge.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DeviceCredential.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,UserExperienceVirtualization.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Conf.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,HelpAndSupport.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,OOBE.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ExternalBoot.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MobilePCPresentationSettings.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer- || Server.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SearchOCR.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SecurityCenter.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinInit.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SmartCard.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SoundRec.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Speech.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SettingSync.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TaskScheduler.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TenantRestrictions.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TextInput.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinCal.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsColorSystem.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,CEIPEnable.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ErrorReporting.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaDRM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaPlayer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsMessenger.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MobilePCMobilityCenter.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,RacWmiProv.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsDefenderSecurityCenter.admx/adml,,duplicate
+Updates setting can help you ensure that the computers in your environment will always,4 - Auto download and schedule the install,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsUpdate.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SharedFolders.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,CtrlAltDel.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Display.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DeviceInstallation.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FolderRedirection.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,GroupPolicy.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsAnytimeUpgrade.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,AppXRuntime.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,AppCompat.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,AutoPlay.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Programs.admx/adml,,duplicate
+Enabling this setting will help ensure your data is not shared with any third party. The,Spotlight collection,,missing_expected
+This section is intentionally blank and exists to ensure the structure of Windows,CredUI.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DataCollection.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Sidebar.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DWM.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,DigitalLocker.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EdgeUI.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,FileRevocation.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,EAIME.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WordWheel.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Sensors.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MicrosoftEdge.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MMC.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,UserExperienceVirtualization.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Multitasking.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Conf.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,OOBE.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,MobilePCPresentationSettings.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TerminalServer.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,InetRes.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Search.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Programs.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SoundRec.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinStoreUI.admx/adml || WindowsStore.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Windows.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,TaskScheduler.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsCopilot.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinCal.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsColorSystem.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,SmartScreen.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,ErrorReporting.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,Passport.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WinLogon.admx/adml,,duplicate
+This section is intentionally blank and exists to ensure the structure of Windows,WindowsMediaPlayer.admx/adml,,duplicate
+(L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled,duplicate
+(L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature  || reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v RequireSecuritySignature",Enabled,duplicate
+(L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled,duplicate

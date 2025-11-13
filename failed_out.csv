@@ -1,0 +1,83 @@
+sn,Guideline,Command,Expected,Status,Reason
+1,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more password(s)' (Automated),net accounts,24,Fail,Numeric expected 24 not found in parsed dict
+2,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more day(s)' (Automated) ..............,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1,Fail,Numeric expected 1 not found in parsed dict
+3,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more minute(s)' (Automated) ......,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15,Fail,Numeric expected 15 not found in parsed dict
+5,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to,auditpol /get /category:*,Enabled,Fail,Boolean expected not matched
+6,2.3.4.1 (L2) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers"" -ErrorAction SilentlyContinue",Enabled,Error,
+7,2.3.7.1 (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DisableCAD"" -ErrorAction SilentlyContinue",Disabled,Error,
+8,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",10,Fail,Expected numeric 10 not found (raw output checked)
+9,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign communications (always)' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+10,2.3.10.11 (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",None,Fail,Expected text not present in output
+11,2.3.14.1 (L2) Ensure 'System cryptography: Force strong key protection for user keys stored,"reg query ""HKLM\SOFTWARE\Microsoft\Crypto"" /s  # inspect key protection settings",User is prompted when the key is first used,Error,ERROR: The system was unable to find the specified registry key or value.
+12,2.3.17.1 (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in,"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""ConsentPromptBehaviorAdmin"" -ErrorAction SilentlyContinue",Enabled,Fail,Boolean expected not matched
+13,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more,net accounts,24,Fail,Numeric expected 24 not found in parsed dict
+14,1.1.2 (L1) Ensure 'Maximum password age' is set to '365 or fewer,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365,Fail,Numeric expected 365 not found in parsed dict
+15,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1,Fail,Numeric expected 1 not found in parsed dict
+16,Enforce password history setting to ensure that users cannot reuse any of their last,net accounts,12,Fail,Numeric expected 12 not found in parsed dict
+17,1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14,Fail,Numeric expected 14 not found in parsed dict
+18,1.1.5 (L1) Ensure 'Password must meet complexity requirements',net accounts,Enabled,Fail,Boolean mismatch (got Disabled)
+19,1.1.6 (L1) Ensure 'Relax minimum password length limits' is set to,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled,Fail,Boolean expected not matched
+21,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15,Fail,Numeric expected 15 not found in parsed dict
+22,1.2.2 (L1) Ensure 'Account lockout threshold' is set to '5 or fewer,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5,Fail,Numeric expected 5 not found in parsed dict
+23,right only to the Administrators group or use the Restricted Groups feature to ensure,Administrators,,Error,"Administrators : The term 'Administrators' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a 
+path was included, verify tha"
+25,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings,auditpol /get /category:*,Enabled,Fail,Boolean expected not matched
+26,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",2,Fail,Expected numeric 2 not found (raw output checked)
+27,removed to ensure that only the user with the smart card is accessing resources using,Lock Workstation,,Error,"Lock : The term 'Lock' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, 
+verify that the path is correc"
+28,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+29,2.3.8.2 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+30,2.3.9.2 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+31,2.3.9.3 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+32,ensure they are effective.,Enabled,,Error,"Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is "
+33,2.3.10.2 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled,Fail,Boolean mismatch (got Disabled)
+34,2.3.10.3 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled,Fail,Boolean mismatch (got Disabled)
+35,Disabled or ensure the service is not installed.,Disabled,Disabled,Error,"Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path i"
+36,This section is intentionally blank and exists to ensure the structure of Windows,Globalization.admx/adml,,Error,"Globalization.admx/adml : The term 'Globalization.admx/adml' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of 
+the name, or if a path was in"
+37,"To establish the recommended configuration via GP, ensure the following UI path does",TLS_RSA_WITH_AES_256_CBC_SHA256,256,Error,"TLS_RSA_WITH_AES_256_CBC_SHA256 : The term 'TLS_RSA_WITH_AES_256_CBC_SHA256' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or "
+38,may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD,,Error,"REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path"
+39,The Enabled with UEFI lock option ensures that Virtualization Based Protection of,Enabled with UEFI lock,Enabled,Error,"Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is "
+40,devices should be tested to ensure compatibility.,True (checked),Enabled,Error,"checked : The term 'checked' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is "
+41,"protect credentials. The ""Enabled with UEFI lock"" option ensures that Credential Guard",Enabled with UEFI lock,Enabled,Error,"Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is "
+42,The Enabled with UEFI lock option ensures that Credential Guard cannot be,Enabled with UEFI lock,Enabled,Error,"Enabled : The term 'Enabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is "
+43,store intended return address targets to ensure that program control flow is not,Enabled: Enabled in enforcement mode,,Error,"Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path i"
+44,using the Windows LAPS managed account may still be active. The only way to ensure,Enabled: Reset the password and,,Error,"Enabled: : The term 'Enabled:' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path i"
+45,value was also created if the setting Ensure 'LSA Protection' is set to 'Enabled' was also,HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RunAsPPL,Enabled,Error,"HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RunAsPPL : The module 'HKLM' could not be loaded. For more information, run 'Import-Module HKLM'.
+At line:1 char:1
++ HKLM\SYSTEM\CurrentControlSet\Control\Lsa"
+46,ensure user and system performance impact is within acceptable limits.,REG_DWORD,,Error,"REG_DWORD : The term 'REG_DWORD' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path"
+47,Updates setting can help you ensure that the computers in your environment will always,4 - Auto download and schedule the install,,Error,"At line:1 char:4
++ 4 - Auto download and schedule the install
++    ~
+You must provide a value expression following the '-' operator.
+At line:1 char:5
++ 4 - Auto download and schedule the install
++    "
+48,ensure key issues are fixed before a major release.,Disabled,10,Error,"Disabled : The term 'Disabled' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path i"
+49,Enabling this setting will help ensure your data is not shared with any third party. The,Spotlight collection,,Error,"Spotlight : The term 'Spotlight' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path"
+50,(L1) Ensure 'Enforce password history' is set to '24 or,net accounts,24,Fail,Numeric expected 24 not found in parsed dict
+51,(L1) Ensure 'Maximum password age' is set to '365 or,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365,Fail,Numeric expected 365 not found in parsed dict
+52,(L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1,Fail,Numeric expected 1 not found in parsed dict
+53,(L1) Ensure 'Minimum password length' is set to '14 or,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14,Fail,Numeric expected 14 not found in parsed dict
+54,(L1) Ensure 'Password must meet complexity,net accounts,Enabled,Fail,Boolean mismatch (got Disabled)
+55,(L1) Ensure 'Relax minimum password length limits' is,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled,Fail,Boolean expected not matched
+56,(L1) Ensure 'Account lockout duration' is set to '15 or,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15,Fail,Numeric expected 15 not found in parsed dict
+57,(L1) Ensure 'Account lockout threshold' is set to '5 or,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5,Fail,Numeric expected 5 not found in parsed dict
+59,(L1) Ensure 'Audit: Force audit policy subcategory,auditpol /get /category:*,Enabled,Fail,Boolean expected not matched
+60,(L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+61,(L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled,Fail,Boolean mismatch (got Disabled)
+62,(L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled,Fail,Boolean mismatch (got Disabled)

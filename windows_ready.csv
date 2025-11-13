@@ -1,0 +1,65 @@
+sn,Guideline,Command to Check,Expected Output
+1,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more password(s)' (Automated),net accounts,24
+2,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more day(s)' (Automated) ..............,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+3,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more minute(s)' (Automated) ......,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+4,2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to 'Disabled' (Automated) .........,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+5,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to,auditpol /get /category:*,Enabled
+6,2.3.4.1 (L2) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers"" -ErrorAction SilentlyContinue",Enabled
+7,2.3.7.1 (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DisableCAD"" -ErrorAction SilentlyContinue",Disabled
+8,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",Enabled
+9,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign communications (always)' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+10,2.3.10.11 (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",None
+11,2.3.14.1 (L2) Ensure 'System cryptography: Force strong key protection for user keys stored,"reg query ""HKLM\SOFTWARE\Microsoft\Crypto"" /s  # inspect key protection settings",
+12,2.3.17.1 (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in,"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""ConsentPromptBehaviorAdmin"" -ErrorAction SilentlyContinue",Enabled
+13,1.1.1 (L1) Ensure 'Enforce password history' is set to '24 or more,net accounts,24
+14,1.1.2 (L1) Ensure 'Maximum password age' is set to '365 or fewer,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365
+15,1.1.3 (L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+16,Enforce password history setting to ensure that users cannot reuse any of their last,net accounts,12
+17,1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14
+18,1.1.5 (L1) Ensure 'Password must meet complexity requirements',net accounts,Enabled
+19,1.1.6 (L1) Ensure 'Relax minimum password length limits' is set to,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled
+20,1.1.7 (L1) Ensure 'Store passwords using reversible encryption' is,net accounts,Disabled
+21,1.2.1 (L1) Ensure 'Account lockout duration' is set to '15 or more,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+22,1.2.2 (L1) Ensure 'Account lockout threshold' is set to '5 or fewer,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5
+23,right only to the Administrators group or use the Restricted Groups feature to ensure,Administrators,
+24,assigned to specific administrative roles in your environment. You should ensure that,Print,
+25,2.3.1.1 (L1) Ensure 'Accounts: Guest account status' is set to,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+26,2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings,auditpol /get /category:*,Enabled
+27,2.3.7.2 (L1) Ensure 'Interactive logon: Don't display last signed-in',"Get-ItemProperty -Path ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"" -Name ""DontDisplayLastUserName"" -ErrorAction SilentlyContinue",Enabled
+28,enabled for protecting OS volumes. Please ensure that appropriate recovery password,10 or fewer invalid logon attempts,Enabled
+29,removed to ensure that only the user with the smart card is accessing resources using,Lock Workstation,
+30,2.3.8.1 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+31,2.3.8.2 (L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+32,2.3.9.2 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+33,2.3.9.3 (L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+34,ensure they are effective.,Enabled,
+35,2.3.10.2 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
+36,2.3.10.3 (L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
+37,Disabled or ensure the service is not installed.,Computer Configuration\Policies\Windows Settings\Security Settings\System,Disabled
+38,This section is intentionally blank and exists to ensure the structure of Windows,Globalization.admx/adml,
+39,"To establish the recommended configuration via GP, ensure the following UI path does",Computer Configuration\Policies\Administrative Templates\Network\SSL,256
+40,may crash. Ensure that this policy setting is only deployed to computers which are,REG_DWORD,
+41,The Enabled with UEFI lock option ensures that Virtualization Based Protection of,Enabled with UEFI lock,Enabled
+42,devices should be tested to ensure compatibility.,True (checked),Enabled
+43,"protect credentials. The ""Enabled with UEFI lock"" option ensures that Credential Guard",Enabled with UEFI lock,Enabled
+44,The Enabled with UEFI lock option ensures that Credential Guard cannot be,Enabled with UEFI lock,Enabled
+45,store intended return address targets to ensure that program control flow is not,Enabled: Enabled in enforcement mode,
+46,using the Windows LAPS managed account may still be active. The only way to ensure,Enabled: Reset the password and,
+47,value was also created if the setting Ensure 'LSA Protection' is set to 'Enabled' was also,HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RunAsPPL,Enabled
+48,ensure user and system performance impact is within acceptable limits.,REG_DWORD,
+49,Updates setting can help you ensure that the computers in your environment will always,4 - Auto download and schedule the install,
+50,ensure key issues are fixed before a major release.,Disabled,10
+51,Enabling this setting will help ensure your data is not shared with any third party. The,Spotlight collection,
+52,(L1) Ensure 'Enforce password history' is set to '24 or,net accounts,24
+53,(L1) Ensure 'Maximum password age' is set to '365 or,"(net accounts | Select-String ""Maximum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",365
+54,(L1) Ensure 'Minimum password age' is set to '1 or more,"(net accounts | Select-String ""Minimum password age"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",1
+55,(L1) Ensure 'Minimum password length' is set to '14 or,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",14
+56,(L1) Ensure 'Password must meet complexity,net accounts,Enabled
+57,(L1) Ensure 'Relax minimum password length limits' is,"(net accounts | Select-String ""Minimum password length"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",Enabled
+58,(L1) Ensure 'Account lockout duration' is set to '15 or,"(net accounts | Select-String ""Lockout duration"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",15
+59,(L1) Ensure 'Account lockout threshold' is set to '5 or,"(net accounts | Select-String ""Lockout threshold"").ToString().Split("":"")[1].Trim() | ForEach-Object { [int]$_ }",5
+60,(L1) Ensure 'Accounts: Guest account status' is set to,"Get-LocalUser -Name ""Guest"" | Select-Object -ExpandProperty Enabled  # returns True/False",Disabled
+61,(L1) Ensure 'Audit: Force audit policy subcategory,auditpol /get /category:*,Enabled
+62,(L1) Ensure 'Microsoft network client: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+63,(L1) Ensure 'Microsoft network server: Digitally sign,"reg query ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters"" /v RequireSecuritySignature",Enabled
+64,(L1) Ensure 'Network access: Do not allow anonymous,"reg query ""HKLM\SYSTEM\CurrentControlSet\Control\Lsa"" /v restrictanonymous  # check value (0/1/2)",Enabled
